@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Environment variables (never commit secrets)
+.env
+.env.*
+!.env.example
+!.env.test.example
+
+# Build outputs
+dist/
+build/
+apps/frontend/dist/
+apps/backend/dist/
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Testing & Coverage
+coverage/
+apps/*/coverage/
+.nyc_output/
+junit.xml
+
+# Prisma generated client artifacts if generated outside node_modules
+apps/backend/prisma/*.db
+apps/backend/prisma/*.db-journal
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+tmp/
+temp/

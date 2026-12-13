@@ -1,0 +1,28 @@
+{
+  "name": "incubyte-event-ticket-booking-system",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Incubyte TDD Kata: Event Ticket Booking System (Monorepo)",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev:backend": "npm --workspace=apps/backend run dev",
+    "dev:frontend": "npm --workspace=apps/frontend run dev",
+    "start:backend": "npm --workspace=apps/backend run start",
+    "build:frontend": "npm --workspace=apps/frontend run build",
+    "test": "npm --workspace=apps/backend test && npm --workspace=apps/frontend test",
+    "test:backend": "npm --workspace=apps/backend test",
+    "test:frontend": "npm --workspace=apps/frontend test",
+    "db:up": "docker compose up -d",
+    "db:down": "docker compose down",
+    "db:logs": "docker compose logs -f mysql",
+    "prisma:generate": "npm --workspace=apps/backend run prisma:generate",
+    "prisma:validate": "npm --workspace=apps/backend run prisma:validate",
+    "prisma:migrate": "npm --workspace=apps/backend run prisma:migrate"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  }
+}
