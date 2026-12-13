@@ -187,7 +187,7 @@ export function MainLayout() {
 
       <footer className="border-t border-slate-200 bg-surface">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-ink-subtle">
-          <p>Evently — Incubyte Event Ticket Booking System</p>
+          <p>Evently — Event Ticket Booking Platform</p>
           <p>Built with React, Express, Prisma &amp; MySQL</p>
         </div>
       </footer>

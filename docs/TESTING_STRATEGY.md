@@ -14,7 +14,7 @@ Every domain feature and audit fix followed **RED → GREEN → REFACTOR**:
 
 - **Isolation Guard:** [tests/setup.js](../apps/backend/tests/setup.js) loads `.env.test` with `override: true`, and [testDatabaseGuard.js](../apps/backend/src/config/testDatabaseGuard.js) verifies `DATABASE_URL` targets `event_booking_test` (never `event_booking_dev`).
 - **Execution Mode:** `cross-env NODE_ENV=test jest --runInBand` against real Docker MySQL 8.0 (`event_booking_test`).
-- **Verified Suites (`15 suites / 95 tests`):**
+- **Verified Suites (`16 suites / 101 tests`):**
   - `tests/unit/testDatabaseGuard.test.js` (`4` tests) — Safe DB target enforcement.
   - `tests/unit/jwt.test.js` (`4` tests) — Duration parser validation (`s/m/h/d/w` & strict failure), `issuer`/`audience`/`HS256` verification.
   - `tests/integration/health.test.js` (`5` tests) — `/health` `200`/`503` (explicit DB health mock), `404 ROUTE_NOT_FOUND`, `400 INVALID_JSON`, `400 VALIDATION_ERROR`.
@@ -30,6 +30,7 @@ Every domain feature and audit fix followed **RED → GREEN → REFACTOR**:
   - `tests/integration/bookings.book.test.js` (`7` tests) — Multi-ticket booking, price snapshot preservation, insufficient seats, past event rejection, exact `DECIMAL(12, 2)` `$9,999,999,999.99` ceiling & `400 BOOKING_AMOUNT_OVERFLOW` DB-unchanged check.
   - `tests/integration/bookings.history-cancel.test.js` (`6` tests) — Scoped newest-first pagination (`CONFIRMED` + `CANCELLED`), owner-only cancellation, started-event rejection, `403`/`404`.
   - `tests/integration/bookings.concurrency.test.js` (`5` tests) — Live MySQL InnoDB parallel `Promise.all` tests: last-seat race, partial-capacity race, duplicate cancellation race, concurrent `add-seats` + bookings, and interleaved bookings + cancellations.
+  - `tests/integration/seed.demo.test.js` (`6` tests) — Development-only demo seed script (`npm run seed:demo`), `production`/`test` env guards, missing-admin guidance, `ADMIN_*` bootstrap, multi-category seeding, and idempotent preservation of modified/user events.
 
 ---
 

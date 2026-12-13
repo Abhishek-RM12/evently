@@ -2,7 +2,7 @@
 
 Base URL (local development): `http://localhost:5000`
 
-All endpoints preserve exact assessment paths (no `/api/v1` prefix) and return a standardized JSON envelope:
+All endpoints follow clean REST paths (no `/api/v1` prefix) and return a standardized JSON envelope:
 
 - **Success:** `{ "success": true, "data": ..., "message": "...", "meta": ... }`
 - **Error:** `{ "success": false, "error": { "code": "...", "message": "...", "details": [...] } }`

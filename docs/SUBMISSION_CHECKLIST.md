@@ -1,10 +1,10 @@
-# Original Assessment Compliance Checklist
+# Feature & Engineering Verification Checklist
 
-Verification status for the **Incubyte Event Ticket Booking System** based on direct code inspection, Prisma/MySQL checks, automated test runs, and live browser QA.
+Verification status for **Evently** based on direct code inspection, Prisma/MySQL checks, automated test runs, and live browser QA.
 
 > **Legend:** `PASS` = Implemented and directly verified end-to-end/automated · `PARTIAL` = Implemented or partially prepared with pending manual developer action · `NOT VERIFIED` = Pending execution or artifact capture.
 
-| # | Assessment Requirement | Implementation Location | Verification Evidence | Status |
+| # | System Requirement | Implementation Location | Verification Evidence | Status |
 | :-: | :--- | :--- | :--- | :---: |
 | 1 | **Authentication & JWT** (`POST /api/auth/register`, `login`, `me`, `logout`) | [auth.routes.js](../apps/backend/src/modules/auth/auth.routes.js), [auth.service.js](../apps/backend/src/modules/auth/auth.service.js), [jwt.js](../apps/backend/src/utils/jwt.js), [authenticate.js](../apps/backend/src/middlewares/authenticate.js) | `auth.register.test.js` (`6`), `auth.login.test.js` (`5`), `auth.middleware.test.js` (`11`), `auth.security.test.js` (`9`), `jwt.test.js` (`4`); `HS256`, issuer/audience, `HttpOnly` + CSRF cookies, rate limits verified. | **PASS** |
 | 2 | **Admin & Member Roles** (RBAC) | [authorizeRoles.js](../apps/backend/src/middlewares/authorizeRoles.js), [seedAdmin.js](../apps/backend/src/scripts/seedAdmin.js), [ProtectedRoute.jsx](../apps/frontend/src/components/auth/ProtectedRoute.jsx) | Tested server-side (`401`/`403`) in Jest middleware, event, booking, and seed suites, live `403` API checks, and Vitest `Bookings.test.jsx`. | **PASS** |
@@ -18,7 +18,7 @@ Verification status for the **Incubyte Event Ticket Booking System** based on di
 | 10 | **Persistent MySQL Database** | [docker-compose.yml](../docker-compose.yml), [schema.prisma](../apps/backend/prisma/schema.prisma), `apps/backend/prisma/migrations/` | Container restart persistence test (`event_booking_dev` & `event_booking_test`), `prisma validate`, `migrate status` (`3` migrations), `CHECK` & `ON DELETE RESTRICT` constraints verified. | **PASS** |
 | 11 | **React Frontend** | `apps/frontend/src/` | Light-theme UI (`#F8FAFC`/`#FFFFFF`), React 18, Vite (`dist/` build succeeds), React Router, TanStack Query, RHF + Zod, Axios (`withCredentials` + CSRF). | **PASS** |
 | 12 | **Responsive UI & Accessibility** | [MainLayout.jsx](../apps/frontend/src/layouts/MainLayout.jsx), [ModalDialog.jsx](../apps/frontend/src/components/ui/ModalDialog.jsx), [Button.jsx](../apps/frontend/src/components/ui/Button.jsx) | `AccessibilityResponsive.test.jsx` (`7`) + live 4-viewport QA (`1440×900`, `1366×768`, `768×1024`, `390×844`): zero overflow, keyboard modal focus trap/Escape, `44px` touch targets, `h1 → h2` headings. | **PASS** |
-| 13 | **Automated Tests** | `apps/backend/tests/`, `apps/frontend/src/__tests__/` | `npm run test:backend`: **15 suites / 95 tests passed**; `npm run test:frontend`: **7 files / 53 tests passed**. | **PASS** |
+| 13 | **Automated Tests** | `apps/backend/tests/`, `apps/frontend/src/__tests__/` | `npm run test:backend`: **16 suites / 101 tests passed**; `npm run test:frontend`: **7 files / 53 tests passed**. | **PASS** |
 | 14 | **TDD Evidence** | Stage 1 & Stage 2A–2D logs + [TESTING_STRATEGY.md](./TESTING_STRATEGY.md) + `prompts/` | Chronological `RED → GREEN → REFACTOR` failures and subsequent passes captured across Phases 1–4. | **PASS** |
 | 15 | **Git History & Co-Author Trailers** | `.git/`, `git log` | Repository initialized on `master`, `.gitignore` verified (`git check-ignore`), author `Abhishek-RM12` set, structured commits with `Co-authored-by: Google Antigravity (Gemini 4 Hydrogen)` prepared for `origin`. | **PASS** |
 | 16 | **AI Disclosure** | [README.md](../README.md#my-ai-usage), [MY_AI_USAGE.md](./MY_AI_USAGE.md) | Documented Antigravity + Gemini 4 Hydrogen (High) usage, review interventions, TDD workflow, limitations, and impact under exact `My AI Usage` heading. | **PASS** |

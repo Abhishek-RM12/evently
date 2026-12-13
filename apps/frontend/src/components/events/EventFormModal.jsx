@@ -184,7 +184,7 @@ export function EventFormModal({
           <FormField
             id="event-name"
             label="Event name"
-            placeholder="Incubyte Tech Summit"
+            placeholder="Systems Architecture Summit"
             error={errors.name?.message}
             {...register('name')}
           />

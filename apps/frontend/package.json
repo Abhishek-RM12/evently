@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "Frontend application for Incubyte Event Ticket Booking System",
+  "description": "Frontend application for Evently Event Ticket Booking Platform",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

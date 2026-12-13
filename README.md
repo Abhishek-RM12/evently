@@ -1,8 +1,8 @@
-# Evently — Incubyte Event Ticket Booking System
+# Evently — Full-Stack Event Ticket Booking Platform
 
-A full-stack, transaction-safe Event Ticket Booking System built for the Incubyte TDD Kata technical assessment using Node.js, Express, Prisma ORM, MySQL 8.0, React, Vite, and Tailwind CSS.
+A full-stack, transaction-safe Event Ticket Booking Platform built using Node.js, Express, Prisma ORM, MySQL 8.0, React, Vite, and Tailwind CSS.
 
-> **Status:** Complete and verified for final submission — backend (`15` suites / `95` tests), frontend (`7` files / `53` tests), Vite production build, MySQL 8.0 persistence & InnoDB concurrency, live application screenshots (`screenshots/01..12*.png`), technical documentation, and redacted prompt exports are all verified.
+> **Status:** Complete and verified — backend (`16` suites / `101` tests), frontend (`7` files / `53` tests), Vite production build, MySQL 8.0 persistence & InnoDB concurrency, live application screenshots (`screenshots/01..12*.png`), technical documentation, and redacted prompt exports are all verified.
 
 ---
 
@@ -142,7 +142,7 @@ docker compose down -v
 
 ---
 
-## 9. Database Migration & Admin Seed Instructions
+## 9. Database Migration, Admin Setup & Optional Demo Seeding
 
 Once `docker compose ps` reports MySQL `healthy`:
 
@@ -162,17 +162,31 @@ npm --workspace=apps/backend run prisma:migrate:status
 npm --workspace=apps/backend run prisma:migrate:status:test
 ```
 
-### Seed Initial Admin Account (Operator-Provided Credentials)
+> **Note:** Prisma migrations create an **empty database** (`0` users and `0` upcoming events). Public registration (`/register`) creates `MEMBER` accounts, while events can only be created or owned by an `ADMIN`.
 
-Public registration always creates `MEMBER` accounts. Provision an `ADMIN` user via environment variables (never hardcoded; requires `ALLOW_ADMIN_SEED=true` if `NODE_ENV=production`; refuses to promote an existing `MEMBER`):
+### Step 1: Seed Initial Admin Account (Operator-Provided Credentials)
+
+Provision an `ADMIN` user via environment variables (no credentials are hardcoded; requires `ALLOW_ADMIN_SEED=true` if `NODE_ENV=production`; refuses to promote an existing `MEMBER`):
 
 ```powershell
 # PowerShell example
 $env:ADMIN_NAME="Platform Admin"
 $env:ADMIN_EMAIL="admin@example.com"
 $env:ADMIN_PASSWORD="StrongAdminPassword123!"
-npm --workspace=apps/backend run seed:admin
+npm run seed:admin
 ```
+
+### Step 2: Seed Optional Development Demo Events (Development-Only)
+
+For local evaluation and first-run browsing, you can optionally populate **7 realistic upcoming events** across `Conference`, `Technology`, `Design`, `Music`, and `Workshop`:
+
+```bash
+npm run seed:demo
+```
+
+- **Admin ownership required first:** `seed:demo` assigns events to an existing `ADMIN` account created via Step 1 (or creates one if `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD` are supplied in the environment). Without an `ADMIN`, the command stops with setup instructions.
+- **Idempotent & non-destructive:** Re-running `npm run seed:demo` skips existing `DEMO-*` codes and never overwrites admin-edited or user-created events.
+- **Development-only safety:** Strictly refused when `NODE_ENV=production` or `NODE_ENV=test`, and not needed in production deployments.
 
 ---
 
@@ -201,7 +215,7 @@ npm --workspace=apps/backend run seed:admin
   ```bash
   npm run test:backend
   ```
-  Verified output: **15 suites passed, 95 tests passed, 0 failed** (includes 5 InnoDB concurrency tests and database constraint checks).
+  Verified output: **16 suites passed, 101 tests passed, 0 failed** (includes 5 InnoDB concurrency tests, demo-seed idempotency/guard tests, and database constraint checks).
 
 - **Run Frontend Suite (Vitest + React Testing Library, `apiClient` mocked at HTTP boundary):**
   ```bash
@@ -283,7 +297,7 @@ This project was developed in disciplined TDD stages with **Google Antigravity**
   - Followed **RED → GREEN → REFACTOR** TDD across authentication (`register`, `login`, `me`, `logout`, `HttpOnly` + CSRF cookies), event management (`POST/GET/PUT/DELETE`), transactional ticket booking (`book`, `add-seats`, `my-bookings`, `cancel`), and 5 real MySQL concurrency tests (`Promise.all` + `SELECT ... FOR UPDATE`).
   - Conducted structured read-only engineering audits (Phases `1.1`, `2.1`, and `4`) to identify defects and isolate fixes into gated remediation stages (`2A–2E`), plus technical documentation and transcript extraction.
 - **Impact on Development:**
-  - **Accelerated delivery & test depth:** Enabled systematic edge-case and InnoDB race-condition coverage (`95` Jest integration/unit tests + `53` Vitest UI/accessibility tests) within the assessment timeline.
+  - **Accelerated delivery & test depth:** Enabled systematic edge-case and InnoDB race-condition coverage (`101` Jest integration/unit tests + `53` Vitest UI/accessibility tests) while keeping security and verification rigorous.
   - **Importance of human oversight & audit gates:** Developer checkpoints and read-only audits caught subtle issues early—removing unrequested `/api/v1` prefixes, enforcing `includePast=true` admin restriction, fixing TanStack Query cross-user cache isolation (`AUD-M1`), preventing `DECIMAL(12,2)` booking overflow (`AUD-L1`), correcting weak test assertions (`AUD-L2`), and hardening modal focus traps and mobile touch targets (`AUD-L3`/`AUD-L4`). Every change was reviewed and verified against live MySQL and browser tests.
 
 Supporting artifacts:
@@ -295,5 +309,5 @@ Supporting artifacts:
 
 ## 14. Known Limitations
 
-- **Frontend Unit Test Mocking Boundary:** Vitest suites mock `apiClient` at the HTTP boundary; true end-to-end persistence and API integration are verified separately via the live MySQL Jest/Supertest suite (`95` tests) and live Chromium workflows.
+- **Frontend Unit Test Mocking Boundary:** Vitest suites mock `apiClient` at the HTTP boundary; true end-to-end persistence and API integration are verified separately via the live MySQL Jest/Supertest suite (`101` tests) and live Chromium workflows.
 - **Native Markdown Export Format:** Google Antigravity stores sessions in internal JSONL rather than a one-click markdown export button, so `prompts/01..05*.md` contain verbatim redacted user prompts and assistant responses extracted directly from `transcript_full.jsonl` up through Final Submission Preparation.

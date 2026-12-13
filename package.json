@@ -2,7 +2,7 @@
   "name": "incubyte-event-ticket-booking-system",
   "version": "0.1.0",
   "private": true,
-  "description": "Incubyte TDD Kata: Event Ticket Booking System (Monorepo)",
+  "description": "Evently — Full-Stack Event Ticket Booking Platform (Monorepo)",
   "workspaces": [
     "apps/*"
   ],
@@ -10,6 +10,8 @@
     "dev:backend": "npm --workspace=apps/backend run dev",
     "dev:frontend": "npm --workspace=apps/frontend run dev",
     "start:backend": "npm --workspace=apps/backend run start",
+    "seed:admin": "npm --workspace=apps/backend run seed:admin",
+    "seed:demo": "npm --workspace=apps/backend run seed:demo",
     "build:frontend": "npm --workspace=apps/frontend run build",
     "test": "npm --workspace=apps/backend test && npm --workspace=apps/frontend test",
     "test:backend": "npm --workspace=apps/backend test",
